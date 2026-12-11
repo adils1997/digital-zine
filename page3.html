@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="styles.css" />
+        <style>
+            .columns-wrapper {
+                display: flex;
+                gap: 30px;
+                align-items: flex-start;
+                margin-top: 30px;
+            }
+
+            .column-left,
+            .column-right {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .article-title {
+                font-family: "EB Garamond", serif;
+                font-style: italic;
+                font-size: 32px;
+                color: #fff;
+                margin-bottom: 10px;
+                text-align: left;
+                border-bottom: 1px solid #332b20;
+                padding-bottom: 5px;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            /* General Image Styling */
+            .content-image {
+                width: 100%;
+                height: auto;
+                border: 1px solid #332b20;
+                display: block;
+                margin-bottom: 15px;
+                background-color: #222;
+            }
+
+            /* Left Column: Image + Text Group */
+            .left-img-group {
+                display: flex;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .left-img-group .text-block {
+                flex: 1;
+            }
+
+            .left-img-group .img-block {
+                width: 40%;
+                flex-shrink: 0;
+            }
+
+            /* Right Column: Header Image Block */
+            .right-header-img {
+                position: relative;
+                width: 100%;
+                height: 219px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+
+            /* Right Column: Logo Box (float for text wrap) */
+            .logo-box {
+                width: 150px;
+                height: 150px;
+                float: left;
+                margin-right: 15px;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="crt">
+            <div class="magazine-container">
+                <h1 class="title">FromSoftware Sickos</h1>
+                <div class="navbar">
+                    <a href="index.html"> Home</a>
+                    <a href="page2.html"> Page 02</a>
+                    <a href="page4.html"> Page 04</a>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="columns-wrapper">
+                    <!-- LEFT COLUMN -->
+                    <div class="column-left">
+                        <h2 class="article-title">A PROPHECY Fulfilled</h2>
+
+                        <!-- Group: Text on Left, Image on Right -->
+                        <div class="left-img-group">
+                            <div class="text-block">
+                                <p>
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                    exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                </p>
+                                <br />
+                                <p>
+                                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                                    fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                                    qui officia deserunt mollit anim id est laborum.
+                                </p>
+                                <br />
+                                <p>
+                                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                                    doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                                    veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                                </p>
+                            </div>
+                            <div class="img-block">
+                                <div class="content-image" style="height: 200px">
+                                    <img
+                                        class="object"
+                                        src="images/demonsouls.png"
+                                        alt="FromSoftware Sickos"
+                                        width="153" />
+                                </div>
+                                <br />
+                                <br />
+                                <br />
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            </div>
+                        </div>
+
+                        <div class="content-image" style="height: 217px">
+                            <img
+                                class="object"
+                                src="https://upload.wikimedia.org/wikipedia/en/d/d6/Demon_Souls_Screenshot.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+                                alt="FromSoftware Sickos"
+                                width="384" />
+                        </div>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+                            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip ex ea commodo consequat.
+                        </p>
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+                    <div class="column-right">
+                        <!-- Large Header Image -->
+                        <div class="right-header-img">
+                            <img class="object" src="images/armoredcore3.png" width="300" />
+                        </div>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+                            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip ex ea commodo consequat.
+                        </p>
+
+                        <p>
+                            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                            mollit anim id est laborum.
+                        </p>
+
+                        <!-- Logo and Text Wrap -->
+                        <div>
+                            <div class="logo-box">
+                                <img class="object" src="images/armoredcoredisc.png" width="163" />
+                            </div>
+                            <p>
+                                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+                                laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+                                architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas
+                                sit aspernatur aut odit aut fugit.
+                            </p>
+                        </div>
+
+                        <p>
+                            Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci
+                            velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam
+                            quaerat voluptatem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

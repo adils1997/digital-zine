@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="styles.css" />
+        <style>
+            .timeline-section {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 40px 0 100px;
+            }
+
+            .timeline-title {
+                font-family: "Cinzel", "Times New Roman", serif;
+                color: gold;
+                font-size: 36px;
+                text-transform: uppercase;
+                letter-spacing: 5px;
+                text-align: center;
+                padding: 20px 0 30px;
+            }
+
+            /* The timeline container – the dotted line lives here */
+            .timeline {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 120px; /* space between games */
+                padding: 20px 0;
+            }
+
+            /* Dotted vertical line down the centre */
+            .timeline::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 6px;
+                background: transparent;
+                /* Dotted effect using radial-gradient */
+                background-image: radial-gradient(circle, #d32027 3px, transparent 3px);
+                background-size: 6px 24px;
+                background-repeat: repeat-y;
+                opacity: 0.6;
+                z-index: 0;
+            }
+
+            .game-card {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 40px;
+                width: 100%;
+                max-width: 650px;
+                background: rgba(20, 20, 20, 0.65);
+                border: 1px solid #332b20;
+                border-radius: 10px;
+                padding: 20px;
+                z-index: 1;
+            }
+
+            /* Alternate left/right layout */
+            .game-card:nth-child(even) {
+                flex-direction: row-reverse;
+                text-align: right;
+            }
+
+            .game-card .boxart {
+                width: 180px;
+                height: 240px;
+                object-fit: cover;
+                border: 2px solid #332b20;
+                border-radius: 5px;
+                flex-shrink: 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+            }
+
+            .game-card .game-info {
+                flex: 1;
+            }
+
+            .game-card .game-info h3 {
+                font-family: "Cinzel", "Times New Roman", serif;
+                font-size: 24px;
+                color: gold;
+                margin-bottom: 4px;
+            }
+
+            .game-card .game-info .game-year {
+                font-family: "EB Garamond", Georgia, serif;
+                font-size: 18px;
+                color: #d32027;
+                font-weight: bold;
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            .game-card .game-info p {
+                font-size: 15px;
+                line-height: 20px;
+            }
+
+            /* 
+           THE YEAR LABEL
+           Each card contains its own year label positioned above it.
+           It fades in/out using a scroll-driven animation tied to its own card.
+        */
+            .game-card .year-label {
+                position: absolute;
+                top: -75px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: "Cinzel", "Times New Roman", serif;
+                font-size: 60px;
+                font-weight: bold;
+                color: #d32027;
+                background: rgba(0, 0, 0, 0.85);
+                padding: 0 22px;
+                border-radius: 10px;
+                border: 1px solid #332b20;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+                white-space: nowrap;
+                pointer-events: none;
+                z-index: 2;
+                opacity: 1;
+            }
+
+            /* Scroll-driven animation for the year label */
+            @supports (animation-timeline: view()) {
+                .game-card .year-label {
+                    opacity: 0;
+                    animation: fadeYear linear both;
+                    animation-timeline: view();
+                    /* Range tuned so the label appears while its card is roughly centred */
+                    animation-range: cover 5% cover 55%;
+                }
+            }
+
+            @keyframes fadeYear {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, 12px);
+                }
+                15% {
+                    opacity: 1;
+                    transform: translate(-50%, 0);
+                }
+                85% {
+                    opacity: 1;
+                    transform: translate(-50%, 0);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -12px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <section class="timeline-section">
+            <h1 class="title">FromSoftware Sickos</h1>
+            <div class="navbar">
+                <a href="index.html"> Home</a>
+                <a href="page2.html"> Page 02</a>
+                <a href="page3.html"> Page 03</a>
+            </div>
+            <br />
+            <h1 class="title">Timeline</h1>
+            <div class="timeline">
+                <!-- ============================================= -->
+                <!-- GAME CARD TEMPLATE – duplicate this block     -->
+                <!-- to add a new game to the timeline.            -->
+                <!-- Just change the year, image, title & blurb.   -->
+                <!-- ============================================= -->
+                <article class="game-card">
+                    <span class="year-label">1986</span>
+
+                    <div class="game-info">
+                        <h3>Company Founding</h3>
+                        <span class="game-year">1986</span>
+                        <p>
+                            Founded in Tokyo on November 1, 1986, by Naotoshi Zin, FromSoftware originally began as a
+                            developer of business applications before shifting focus to video games a decade later
+                        </p>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <span class="year-label">1994</span>
+                    <img
+                        class="boxart"
+                        src="https://upload.wikimedia.org/wikipedia/en/5/5b/Kingsfield1_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+                        alt="King's Field Boxart" />
+                    <div class="game-info">
+                        <h3>King's Field</h3>
+                        <span class="game-year">1994</span>
+                        <p>
+                            It was FromSoftware's debut video game project after developing business software for eight
+                            years, as well as the first game in what would become the King's Field series; this first
+                            title was only released in Japan, with the follow-up, King's Field II (1995) releasing
+                            globally as simply King's Field.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <span class="year-label">1997</span>
+                    <img
+                        class="boxart"
+                        src="https://upload.wikimedia.org/wikipedia/en/d/db/ArmoredCorePS1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+                        alt="Armored Core Boxart" />
+                    <div class="game-info">
+                        <h3>Armored Core</h3>
+                        <span class="game-year">1997</span>
+                        <p>
+                            Armored Core is the first entry in a mecha game series of the same name, and spawned many sequels that continue to be released to this day.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <span class="year-label">2009</span>
+                    <img
+                        class="boxart"
+                        src="https://upload.wikimedia.org/wikipedia/en/9/91/Demon%27s_Souls_Cover.jpg"
+                        alt="Demon's Souls Boxart" />
+                    <div class="game-info">
+                        <h3>Demon's Souls</h3>
+                        <span class="game-year">2009</span>
+                        <p>
+                           After a decade of working on their house style,From released, Demon's Souls The game is referred to as a spiritual successor to FromSoftware's King's Field series. The game became a breakout hit and made core gamers aware of FromSoftware.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <span class="year-label">2022</span>
+                    <img
+                        class="boxart"
+                        src="https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+                        alt="Elden Ring Boxart" />
+                    <div class="game-info">
+                        <h3>Elden Ring</h3>
+                        <span class="game-year">2022</span>
+                        <p>
+                            They release Elden Ring, their take on an open world game and a collaboration with George RR Martin. The game, building upon the decades long history of the studio has been cited as one of the greatest games of all time, with praise directed towards its open world, gameplay systems, and setting. Worldwide sales exceeded 30 million copies, more than 30 times what demon's souls sold.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Add more <article class="game-card"> blocks here -->
+            </div>
+        </section>
+    </body>
+</html>

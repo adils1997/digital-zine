@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    padding: 20px 50px;
+    background-color: black;
+    font-family: "EB Garamond", Georgia, serif;
+}
+
+p {
+    color: white;
+    line-height: 23px;
+    font-size: 16px;
+    text-align: justify;
+}
+.title {
+    font-family: "Cinzel", "Times New Roman", serif;
+    color: red;
+    font-size: 50px;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+h2 {
+    font-family: "Cinzel", "Times New Roman", serif;
+    color: gold;
+    font-size: 37px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: left;
+    padding: 1px 30px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 49px;
+    padding: 10px 0;
+    margin: 0 -50px;
+    background-color: #000000;
+    border-top: 3px solid #332b20;
+    border-bottom: 3px solid #332b20;
+    text-align: center;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: antiquewhite;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.mainimage {
+    display: block;
+    max-width: 100%;
+    margin: 24px auto;
+    height: auto;
+    border: 1px solid #332b20;
+}
+
+.title {
+    /*animation: move 1s ease-in-out infinite;*/
+}
+    .feature-quote {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 28px;
+        line-height: 1.5;
+        font-style: italic;
+        color: white;
+        text-align: left;
+        margin: 30px 0;
+        padding: 20px 30px;
+        border-left: 6px solid #d32027;
+        background: rgba(211, 32, 39, 0.08);
+        border-radius: 0 6px 6px 0;
+    }
+@keyframes move {
+    0% {
+        transform: scale(0.75);
+    }
+    20% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(0.75);
+    }
+    60% {
+        transform: scale(1);
+    }
+    80% {
+        transform: scale(0.75);
+    }
+    100% {
+        transform: scale(0.75);
+    }
+}
+
+    /* CRT + scanline overlay — drop-in */
+    .crt {
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Scanlines + subtle screen glow */
+    .crt::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 999;
+        background:
+            /* horizontal scanlines */
+            repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 2px,
+                rgba(0, 0, 0, 0.18) 3px,
+                rgba(0, 0, 0, 0.18) 4px
+            ),
+            /* faint vignette */
+            radial-gradient(
+                ellipse at center,
+                rgba(0, 0, 0, 0) 60%,
+                rgba(0, 0, 0, 0.35) 100%
+            );
+        /* very subtle flicker */
+        animation: crt-flicker 0.93s infinite;
+    }
+
+    @keyframes crt-flicker {
+        0%   { opacity: 0.07; }
+        50%  { opacity: 1; }
+        100% { opacity: 0.07; }
+    }
